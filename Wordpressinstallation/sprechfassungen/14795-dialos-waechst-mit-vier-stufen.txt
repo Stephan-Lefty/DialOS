@@ -1,0 +1,13 @@
+DialOS wächst jetzt mit.
+
+Bisher gab es DialOS in einer Ausführung: vollständig per Sprache bedienbar, für Menschen, die den Bildschirm nicht sehen. Seit dieser Woche gibt es vier Stufen der Unterstützung.
+
+Warum? Blind wird man meistens nicht über Nacht. Die häufigsten Ursachen für schweren Sehverlust arbeiten langsam, über Jahre. Und der härteste Moment darin ist nicht der Tag, an dem das Lesen aufhört. Es ist der Umstieg. Wer mit über siebzig nicht mehr lesen kann, müsste gleichzeitig ein neues System lernen, seine Daten umziehen, ein Vorleseprogramm beherrschen und Hilfe organisieren. Genau an diesem Punkt hören viele Menschen auf, Computer zu benutzen. Nicht beim Sehverlust. Beim Umstieg.
+
+Die unterste Stufe ist ein ganz normaler Schreibtisch. Die Sprachbefehle sind da, wer mag, benutzt sie. Die nächste liest auf Zuruf vor und stellt Schrift und Kontrast größer. Die dritte meldet jeden Wechsel und bestätigt, was sie tut. Und die oberste ist DialOS, wie es bisher war: ganz ohne Bildschirm bedienbar.
+
+Gewechselt wird mit einem Satz. Mehr Unterstützung. Oder: Unterstützung verringern.
+
+Das Entscheidende ist aber nicht die Technik, sondern was nicht passiert. Es wird nichts neu eingerichtet, nichts umgezogen, nichts neu gelernt. Dasselbe Gerät, dieselben Daten, dieselben Befehle. Wer den Satz für einen Brief schon kennt, weil er bequemer war als tippen, kennt ihn auch dann noch, wenn er ihn wirklich braucht.
+
+Außerdem ist diese Woche das Testgerät bestellt worden. Ende Januar wird darauf geprüft, was sich nur am echten Gerät prüfen lässt.
