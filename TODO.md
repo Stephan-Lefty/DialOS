@@ -16,41 +16,34 @@ zu einem noch offenen - der offene verweist auf sie („siehe oben",
 „Restrisiko dazu"). Die bleiben oben stehen, bis auch der offene Punkt
 fertig ist, und wandern dann gemeinsam nach unten. So zerreißt kein Bezug.
 
-- [ ] **Teststellung vorbereiten – das Gerät kommt Ende Januar 2027, dann
-  läuft eine 14-Tage-Uhr** (zugesagt 2026-11-25, Lieferadresse an TUXEDO
-  übermittelt). ~~Bestellung bis Anfang Januar auslösen~~ **erledigt** – die
-  **Angebot 1126064710 angenommen am 2026-11-26**, 1.889,75 € brutto,
-  Lieferung Ende Januar 2027 als Auftragszeile vermerkt. Kundenkonto läuft
-  auf den Verein, Rechnungsadresse ebenso.
+- [x] **Testgerät bei TUXEDO abgesagt (2026-11-28) – an der Vorkasse
+  gescheitert, nicht am Gerät.** Angebot 1126064710 über 1.889,75 € war
+  angenommen, Lieferung Ende Januar 2027 vereinbart, Konfiguration und
+  Rückgabebedingungen geklärt. Dann kam die Bedingung dazu, die alles
+  kippte: **Vorkasse, und ohne Zahlungseingang beginnt keine Produktion.**
+  Der Verein hätte den vollen Betrag sofort überweisen müssen, das Gerät
+  wäre in zwei Monaten gekommen, und im Rückgabefall käme das Geld noch
+  später zurück. Stephan: „Also das mit dem Testgerät hat sich erst einmal
+  erledigt, weil ich 2 Monate in Vorkasse gehen soll! Das mache ich
+  aktuell nicht!"
 
-  **Nächster Schritt: Eingangsbestätigung abwarten, dann überweisen.**
-  Geklärt am 2026-11-26: Es wird **vorab per Vorkasse** gezahlt, und
-  **ohne Zahlung beginnt keine Produktion**. Die Bankverbindung kommt mit
-  der Eingangsbestätigung der Bestellung, die Rechnung erst mit dem
-  Versand. Bei Rückgabe wird der Kaufpreis erstattet.
+  **Das ist der vierte gescheiterte Anlauf – aber der erste, der nicht an
+  der Rechtsform liegt.** Lenovo Foundation, netidee und Lenovo Österreich
+  scheiterten daran, dass eine Privatperson anfragte. Als Verein kommt das
+  Projekt ins Gespräch, bekommt Angebote und verhandelt Bedingungen – es
+  fehlt jetzt schlicht das Geld. Wer den nächsten Anlauf plant, sollte das
+  unterscheiden: Die Tür ist offen, die Kasse ist leer.
 
-  **Kapitalbindung bedenken:** Der Verein finanziert 1.889,75 € vor. Bei
-  einer Rückgabe ist das Geld rund drei Monate gebunden. Angefragt ist
-  deshalb, ob eine Überweisung **Anfang Januar** genügt – für einen
-  Liefertermin Ende Januar reicht das rechnerisch. Erinnerung läuft am
-  2026-12-03.
+  **Was aus dem Vorgang verwertbar bleibt** (Einzelheiten in
+  [docs/hardware.md](docs/hardware.md), Abschnitt „TUXEDO als Hersteller"):
+  die geprüfte Konfiguration mit Artikelnummer, die Auskunft, dass das
+  Mikrofon am HDA-Codec hängt und nicht am ACP, die beiden
+  SN6140-Fehlerbilder als Testplan, und die Erkenntnis, dass TUXEDO eine
+  fremde Distribution ausdrücklich erlaubt (Rücksetzung per WebFAI, dafür
+  Netzwerkkabel nötig).
 
-  **Warum der Punkt trotzdem oben steht:** Der Liefertermin wird erst **ca.
-  zwei Tage vorher** über die Sendungsverfolgung bekannt, und ab **Empfang**
-  laufen 14 Tage. Wer dann erst anfängt zu planen, verliert von zwölf
-  nutzbaren Tagen die ersten drei. Vorbereitet gehört, **bevor** das Paket
-  kommt:
-
-  - **Debian-13-Installationsmedium** bereitlegen (aktuelle ISO von
-    debian.org, siehe [installationsanleitung.md](installationsanleitung.md)
-    Teil 1)
-  - **Netzwerkkabel** griffbereit – nicht für den Test, sondern für die
-    **WebFAI-Rücksetzung** am Ende; über WLAN läuft WebFAI nicht
-  - Zeitfenster im Kalender freihalten: zwei Tage Aufbau, dann gezielte
-    Proben, Abnahme nach Teil 6, zuletzt Rücksetzung – und die **nicht am
-    letzten Tag**
-  - Auftragsbestätigung von TUXEDO abwarten und den Termin eintragen,
-    sobald er bekannt ist
+  **Nächster Schritt:** Erinnerung läuft Ende Januar 2027 – dann neu
+  entscheiden, ob gekauft wird oder ein anderer Weg ansteht.
 
   **Konfiguration** (Art.-Nr. 10900242): Omnia-Display 3K 120 Hz 500 nits,
   32 GB DDR5-5600 (2× 16 GB gesockelt), Ryzen AI 7 350, 1 TB Kingston NV3,

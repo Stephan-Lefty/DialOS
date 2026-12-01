@@ -15,37 +15,33 @@ to one that is still open - the open one refers back to them ("see above",
 "residual risk from this"). Those stay at the top until the open item is
 finished too, and then move down together. That way no reference breaks.
 
-- [ ] **Prepare for the evaluation unit – the machine arrives late January
-  2027, and then a 14-day clock starts** (confirmed 2026-11-25, delivery
-  address sent to TUXEDO). ~~Place the order by early January~~ **done** –
-  **Quotation 1126064710 accepted on 2026-11-26**, €1,889.75 gross,
-  delivery late January 2027 recorded as an order line. The customer
-  account is in the association's name, as is the invoice address.
+- [x] **Evaluation unit at TUXEDO cancelled (2026-11-28) – it failed on the
+  advance payment, not on the machine.** Quotation 1126064710 for €1,889.75
+  had been accepted, delivery agreed for late January 2027, configuration
+  and return terms settled. Then came the condition that tipped it:
+  **payment in advance, and no production starts without it.** The
+  association would have had to transfer the full sum immediately, the
+  machine would have arrived two months later, and on a return the money
+  would come back later still. Stephan's words: two months of advance
+  payment are not something he will do right now.
 
-  **Next step: wait for the order acknowledgement, then transfer.** Settled
-  on 2026-11-26: payment is **up front**, and **no production starts
-  without it**. Bank details arrive with the order acknowledgement, the
-  invoice only on dispatch. The purchase price is refunded on return.
+  **This is the fourth failed attempt – but the first that does not fail on
+  legal form.** Lenovo Foundation, netidee and Lenovo Austria all failed
+  because a private individual was asking. As an association the project
+  gets into conversations, receives quotations and negotiates terms – what
+  is missing now is simply the money. Anyone planning the next attempt
+  should keep those apart: the door is open, the till is empty.
 
-  **Mind the tied-up capital:** the association fronts €1,889.75. On a
-  return that money is tied up for roughly three months. We have therefore
-  asked whether transferring in **early January** suffices – that is
-  arithmetically enough for a late-January delivery. Reminder fires
-  2026-12-03.
+  **What remains usable from the process** (details in
+  [docs/hardware.en.md](docs/hardware.en.md), section "TUXEDO as a
+  vendor"): the vetted configuration with part number, the information that
+  the microphone hangs off the HDA codec rather than the ACP, the two
+  SN6140 failure modes as a test plan, and the finding that TUXEDO
+  explicitly permits a third-party distribution (restore via WebFAI, which
+  needs a network cable).
 
-  **Why this still sits at the top:** the delivery date is only known
-  **about two days in advance** via parcel tracking, and the 14 days run
-  from **receipt**. Anyone who starts planning then loses the first three
-  of twelve usable days. To be ready **before** the parcel arrives:
-
-  - have the **Debian 13 installation medium** ready (current ISO from
-    debian.org, see
-    [installationsanleitung.md](installationsanleitung.md) part 1)
-  - keep a **network cable** at hand – not for the test but for the
-    **WebFAI restore** at the end; WebFAI does not work over Wi-Fi
-  - block out time: two days to build, then targeted checks, acceptance per
-    part 6, finally the restore – and **not on the last day**
-  - wait for TUXEDO's order confirmation and note the date once known
+  **Next step:** a reminder fires in late January 2027 – then decide anew
+  whether to buy or to take another route.
 
   **Configuration** (part no. 10900242): Omnia display 3K 120 Hz 500 nits,
   32 GB DDR5-5600 (2× 16 GB socketed), Ryzen AI 7 350, 1 TB Kingston NV3,

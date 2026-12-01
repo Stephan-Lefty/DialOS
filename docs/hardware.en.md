@@ -366,6 +366,25 @@ stronger CPUs merely give more headroom. Since the microphone hangs off
 the HDA codec, the argument for Zen 4 falls away anyway – it rested
 entirely on the older ACP generation.
 
+> **CANCELLED ON 2026-11-28.** The machine is not coming. It failed not on
+> the hardware but on the **advance payment**: the association would have
+> had to transfer €1,889.75 immediately, the notebook would have arrived in
+> late January, and on a return the money would have come back later still
+> – roughly two months of tied-up capital for an association without
+> regular income. Stephan therefore declined.
+>
+> **The section stays nonetheless, because most of it still holds:** the
+> vetted configuration, the HDA codec answer, the SN6140 failure modes as a
+> test plan, and the WebFAI conditions. None of that needs asking again on
+> the next attempt.
+>
+> **And a distinction that matters for future enquiries:** this is the
+> fourth failed attempt but the first that does **not** fail on legal form.
+> As a private individual the project never got into the conversation at
+> Lenovo Foundation, netidee or Lenovo Austria. As an association it
+> receives quotations and negotiates terms – only the money is missing. The
+> door is open, the till is empty.
+
 **Quotation accepted on 2026-11-26** (reference **1126064710**, part
 no. 10900242). Binding state:
 

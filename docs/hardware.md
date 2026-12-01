@@ -374,6 +374,25 @@ theoretisch keinen Unterschied"; die stärkeren CPUs geben nur mehr
 Reserven. Da das Mikrofon am HDA hängt, entfällt das Argument für Zen 4
 ohnehin – es stützte sich allein auf die ältere ACP-Generation.
 
+> **ABGESAGT AM 2026-11-28.** Das Gerät kommt nicht. Gescheitert ist es
+> nicht am Gerät, sondern an der **Vorkasse**: Der Verein hätte 1.889,75 €
+> sofort überweisen müssen, das Notebook wäre Ende Januar gekommen, und im
+> Rückgabefall käme das Geld noch später zurück – rund zwei Monate
+> gebundenes Kapital für einen Verein ohne laufende Einnahmen. Stephan hat
+> deshalb abgesagt.
+>
+> **Der Abschnitt bleibt trotzdem stehen, weil das meiste davon weiter
+> gilt:** die geprüfte Konfiguration, die Auskunft zum HDA-Codec, die
+> SN6140-Fehlerbilder als Testplan und die Bedingungen rund um WebFAI.
+> Beim nächsten Anlauf muss das nicht neu erfragt werden.
+>
+> **Und eine Unterscheidung, die für künftige Anfragen zählt:** Das ist der
+> vierte gescheiterte Versuch, aber der erste, der **nicht an der
+> Rechtsform** liegt. Als Privatperson kam das Projekt bei Lenovo
+> Foundation, netidee und Lenovo Österreich gar nicht erst ins Gespräch.
+> Als Verein bekommt es Angebote und verhandelt Bedingungen – es fehlt nur
+> das Geld. Die Tür ist offen, die Kasse ist leer.
+
 **Angebot angenommen am 2026-11-26** (Referenz **1126064710**,
 Art.-Nr. 10900242). Verbindlicher Stand:
 
