@@ -371,7 +371,9 @@ entirely on the older ACP generation.
 > had to transfer €1,889.75 immediately, the notebook would have arrived in
 > late January, and on a return the money would have come back later still
 > – roughly two months of tied-up capital for an association without
-> regular income. Stephan therefore declined.
+> regular income. Stephan therefore declined; **TUXEDO confirmed the
+> cancellation on 2026-11-28**, so no order and no payment remain
+> outstanding.
 >
 > **The section stays nonetheless, because most of it still holds:** the
 > vetted configuration, the HDA codec answer, the SN6140 failure modes as a

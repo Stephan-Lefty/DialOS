@@ -23,7 +23,8 @@ finished too, and then move down together. That way no reference breaks.
   association would have had to transfer the full sum immediately, the
   machine would have arrived two months later, and on a return the money
   would come back later still. Stephan's words: two months of advance
-  payment are not something he will do right now.
+  payment are not something he will do right now. **TUXEDO confirmed the
+  cancellation the same day** – no order and no payment remain outstanding.
 
   **This is the fourth failed attempt – but the first that does not fail on
   legal form.** Lenovo Foundation, netidee and Lenovo Austria all failed

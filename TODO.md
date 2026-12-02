@@ -25,7 +25,8 @@ fertig ist, und wandern dann gemeinsam nach unten. So zerreißt kein Bezug.
   wäre in zwei Monaten gekommen, und im Rückgabefall käme das Geld noch
   später zurück. Stephan: „Also das mit dem Testgerät hat sich erst einmal
   erledigt, weil ich 2 Monate in Vorkasse gehen soll! Das mache ich
-  aktuell nicht!"
+  aktuell nicht!" **TUXEDO hat die Stornierung noch am selben Tag
+  bestätigt** – es steht kein Auftrag und keine Zahlung mehr offen.
 
   **Das ist der vierte gescheiterte Anlauf – aber der erste, der nicht an
   der Rechtsform liegt.** Lenovo Foundation, netidee und Lenovo Österreich

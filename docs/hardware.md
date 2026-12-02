@@ -379,7 +379,8 @@ ohnehin – es stützte sich allein auf die ältere ACP-Generation.
 > sofort überweisen müssen, das Notebook wäre Ende Januar gekommen, und im
 > Rückgabefall käme das Geld noch später zurück – rund zwei Monate
 > gebundenes Kapital für einen Verein ohne laufende Einnahmen. Stephan hat
-> deshalb abgesagt.
+> deshalb abgesagt; **TUXEDO hat die Stornierung am 2026-11-28 bestätigt**,
+> es steht also kein Auftrag mehr offen und keine Zahlung aus.
 >
 > **Der Abschnitt bleibt trotzdem stehen, weil das meiste davon weiter
 > gilt:** die geprüfte Konfiguration, die Auskunft zum HDA-Codec, die
