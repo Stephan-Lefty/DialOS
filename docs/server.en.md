@@ -62,7 +62,53 @@ for: disk gone, system encrypted, server lost. The message "backup
 successful" is gone with it.
 
 **So every decision below follows one rule: the proof must be queryable
-at Hetzner, not on the server.**
+at the backup target, not on the server.**
+
+### What lives on the server – and what follows for the backup
+
+**The purpose of this server** (Stephan, 2026-12-10): the association's
+site **offen.digital** and the **DialOS** project with **dialos.org**,
+plus the mailboxes – "and everything we set up and use later on".
+
+That last clause is the most important one, because it rules out a
+failure that would otherwise be certain to happen:
+
+- **Back up by exclusion, not by a positive list.** So "everything
+  except" (caches, `/proc`, `/sys`, package archives, container images)
+  rather than "these five folders". A positive list is complete on the
+  day it is written and never again: the service added in 2028 is not on
+  it, and nobody notices until it is needed. That is exactly how the
+  DialOS setup script lost 52 device files – it copied a fixed list.
+- **Databases need a dump, not a file copy.** Copying a running MariaDB
+  or Postgres at file level yields a state that may be internally
+  inconsistent. Proposal: a directory `/etc/offendigital/sicherung.d/`
+  into which each service drops its own dump script; the backup run
+  executes whatever is there. Then "include a new service" means
+  **adding one file** instead of "rebuilding the backup" – that is the
+  difference that decides whether it is still correct in three years.
+- **A shrinking archive is an alarm.** If a dump script fails, the backup
+  still completes and reports success – just with less content. The run
+  therefore compares file count and size against the previous state and
+  raises an alarm on a marked drop instead of quietly congratulating
+  itself.
+
+### There will be a second association server later
+
+A second association server for the **GuideOS data** is foreseeable, and
+it will be **at a different provider** (Stephan, 2026-12-10). That
+matters for this draft already, even though the server does not exist:
+
+- **The display holds a list, not a single server** – today with exactly
+  one entry. It costs nothing now and avoids a rebuild later. What it
+  explicitly does **not** mean is a construction kit for arbitrary
+  monitoring: the company backup and the MailBurg server stay out
+  (Stephan's decision of 2026-12-10).
+- **The line is called "backup target", not "Hetzner".** For the second
+  server the target will be a different one; a hard-coded label would
+  then simply be wrong.
+- **Two providers are an advantage, not an accident.** If one fails, not
+  everything is down. Whether the two servers later serve as each
+  other's backup target is a thought for then – noted here, not planned.
 
 ### Three questions, three mutually independent sources
 
@@ -70,7 +116,7 @@ at Hetzner, not on the server.**
 |---|---|---|
 | Is the server alive? | the workstation itself, from outside | TCP 443/80/22 reachable, HTTPS certificate and its remaining validity |
 | Did the server do its work? | the server, via a forced command | disk space, services, pending updates, last backup run and its exit code |
-| **Is the data at Hetzner?** | the Storage Box | age, number and size of the archives |
+| **Is the data at the backup target?** | the target itself (today the Hetzner Storage Box) | age, number and size of the archives |
 
 The third row is the actual answer to Stephan's question. Only it
 survives the loss of the server; the first two are supporting detail. The
@@ -216,10 +262,11 @@ requested.
       "Backup and status display"; the properties of the Hetzner Storage
       Box must be verified first.
 - [ ] **Status display on the workstation** (Stephan's request of
-      2026-12-10, from 2027): server reachable, backup ran, data at
-      Hetzner, restore probe passed. Open: whether this becomes a small
-      program of its own, and whether it covers the company backup and
-      the MailBurg server from the start.
+      2026-12-10, from 2027): server reachable, backup ran, data at the
+      backup target, restore probe passed. **Association servers only** –
+      the company backup and the MailBurg server stay out; a second
+      association server (GuideOS, different provider) joins later. Open:
+      whether this becomes a small program with its own repository.
 - [ ] **fail2ban** – asked web-crossing whether they set it up or
       whether we do.
 - [ ] **Provide webgo.de webspace access** for migrating dialos.org and

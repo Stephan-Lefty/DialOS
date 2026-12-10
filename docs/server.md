@@ -64,8 +64,58 @@ mehr befragt werden, für den sie gemacht wurde: Platte hin, System
 verschlüsselt, Server weg. Dann ist auch die Meldung „Sicherung
 erfolgreich" weg.
 
-**Also gilt für jede Entscheidung unten: Der Beweis muss bei Hetzner
-abfragbar sein, nicht auf dem Server.**
+**Also gilt für jede Entscheidung unten: Der Beweis muss am
+Sicherungsziel abfragbar sein, nicht auf dem Server.**
+
+### Was auf dem Server liegt – und was daraus für die Sicherung folgt
+
+**Der Zweck dieses Servers** (Stephan, 2026-12-10): die Vereinsseite
+**offen.digital** und das Projekt **DialOS** samt **dialos.org**, dazu
+die Postfächer – „und alles was wir noch später anlegen und nutzen
+werden".
+
+Dieser letzte Halbsatz ist der wichtigste, denn er schließt eine
+Fehlerquelle aus, die sonst mit Sicherheit eintritt:
+
+- **Gesichert wird nach dem Ausschlussprinzip, nicht nach einer
+  Positivliste.** Also „alles außer" (Caches, `/proc`, `/sys`,
+  Paketquellen, Container-Abbilder) statt „diese fünf Ordner". Eine
+  Positivliste ist am Tag ihrer Einrichtung vollständig und danach nie
+  wieder: Der Dienst, der 2028 dazukommt, steht nicht darin, und niemand
+  merkt es, bis er gebraucht wird. Genau so hat das DialOS-Aufbau-Skript
+  52 Gerätedateien verloren – es kopierte eine feste Liste.
+- **Datenbanken brauchen einen Auszug, keine Dateikopie.** Eine laufende
+  MariaDB oder Postgres im Dateisystem mitzukopieren ergibt einen
+  Stand, der in sich widersprüchlich sein kann. Vorschlag: ein
+  Verzeichnis `/etc/offendigital/sicherung.d/`, in das jeder Dienst sein
+  eigenes Auszugs-Skript legt; der Sicherungslauf führt aus, was dort
+  liegt. Dann heißt „einen neuen Dienst aufnehmen" **eine Datei
+  dazulegen** und nicht „die Sicherung umbauen" – das ist der
+  Unterschied, der entscheidet, ob es in drei Jahren noch stimmt.
+- **Ein schrumpfendes Archiv ist ein Alarm.** Fällt ein Auszugs-Skript
+  aus, läuft die Sicherung weiter durch und meldet Erfolg – nur mit
+  weniger Inhalt. Der Lauf vergleicht deshalb Dateizahl und Größe mit dem
+  vorigen Stand und schlägt bei einem deutlichen Rückgang an, statt still
+  zu gratulieren.
+
+### Es wird später einen zweiten Vereinsserver geben
+
+Für die **GuideOS-Daten** ist ein zweiter Vereinsserver absehbar, und
+zwar **bei einem anderen Anbieter** (Stephan, 2026-12-10). Das ist für
+diesen Entwurf jetzt schon relevant, obwohl der Server nicht existiert:
+
+- **Die Anzeige führt eine Liste, keinen einzelnen Server.** Heute mit
+  genau einem Eintrag. Das kostet jetzt nichts und erspart später den
+  Umbau; was es ausdrücklich **nicht** heißt, ist ein Baukasten für
+  beliebige Überwachung – die Firmensicherung und der MailBurg-Server
+  bleiben draußen (Stephans Entscheidung vom 2026-12-10).
+- **Die Zeile heißt „Sicherungsziel", nicht „Hetzner".** Beim zweiten
+  Server wird das Ziel ein anderes sein; eine festgeschriebene
+  Beschriftung wäre dann einfach falsch.
+- **Zwei Anbieter sind ein Vorteil, kein Zufall.** Fällt einer aus,
+  steht nicht alles. Ob die beiden Server sich später gegenseitig als
+  Sicherungsziel dienen, ist eine Überlegung für dann – hier nur
+  vermerkt, nicht geplant.
 
 ### Drei Fragen, drei voneinander unabhängige Quellen
 
@@ -73,7 +123,7 @@ abfragbar sein, nicht auf dem Server.**
 |---|---|---|
 | Lebt der Server? | der Arbeitsrechner selbst, von außen | TCP 443/80/22 erreichbar, HTTPS-Zertifikat samt Restlaufzeit |
 | Hat der Server gearbeitet? | der Server, über einen festen Befehl | Plattenplatz, Dienste, offene Updates, letzter Sicherungslauf mit Rückgabewert |
-| **Liegen die Daten bei Hetzner?** | die Storage Box | Alter, Anzahl und Größe der Archive |
+| **Liegen die Daten am Sicherungsziel?** | das Ziel selbst (heute die Hetzner Storage Box) | Alter, Anzahl und Größe der Archive |
 
 Die dritte Zeile ist die eigentliche Antwort auf Stephans Frage. Nur sie
 übersteht den Ausfall des Servers – die ersten beiden sind Beiwerk. Die
@@ -227,9 +277,10 @@ Schlüssel (Passwort-Login ist serverseitig aus). Zusätzlich ist
       Hetzner Storage Box zu belegen.
 - [ ] **Statusanzeige auf dem Arbeitsrechner** (Stephans Wunsch vom
       2026-12-10, ab 2027): Server erreichbar, Sicherung gelaufen, Daten
-      bei Hetzner, Rückholprobe bestanden. Offen ist, ob das ein eigenes
-      kleines Programm wird und ob es von Anfang an auch die
-      Firmensicherung und den MailBurg-Server mit anzeigt.
+      am Sicherungsziel, Rückholprobe bestanden. **Nur Vereinsserver** –
+      Firmensicherung und MailBurg-Server bleiben draußen, ein zweiter
+      Vereinsserver (GuideOS, anderer Anbieter) kommt später dazu. Offen
+      ist, ob daraus ein eigenes kleines Programm mit eigenem Repo wird.
 - [ ] **fail2ban** – web-crossing gefragt, ob sie es einrichten oder ob
       wir das selbst übernehmen.
 - [ ] **Zugang zum Webspace bei webgo.de** für den Umzug von dialos.org
