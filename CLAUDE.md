@@ -158,6 +158,27 @@ Am Ende Teil 6 (Abnahme) und die Grafik pruefen
 Beim ersten Mal (2026-09-25) waren es neun Luecken - die Zahl pro Durchgang
 gehoert ins Aenderungsprotokoll, sie zeigt, ob die Anleitung reift.
 
+## Vereinsserver seit 2026-12-10 (eigener Chat: UBUNTU-SERVER)
+
+Der Verein offen.digital hat einen vServer bei web-crossing
+(`offendigital1.web-crossing.com`, Ubuntu 26.04, Root nur per
+SSH-Schluessel). **Alle Eckdaten, der SSH-Zugang und die offenen Punkte
+stehen in [docs/server.md](docs/server.md)** (+ `.en.md`) - dort
+nachsehen, nicht hier.
+
+**Das Serverthema laeuft in einer EIGENEN Claude-Sitzung namens
+UBUNTU-SERVER** (Stephans Entscheidung 2026-12-10). Wer hier an DialOS
+arbeitet, fasst den Server nicht nebenbei an; wer dort arbeitet, liest
+zuerst `docs/server.md`.
+
+**Der wichtigste Punkt daraus, damit er nicht uebersehen wird: Es gibt
+keine Datensicherung.** Backup und 24x7-Monitoring sind im Angebot
+Optionen und wurden nicht bestellt, auf dem Server ist dafuer nichts
+eingerichtet. Solange dort ein leeres System liegt, ist das folgenlos -
+sobald dialos.org, offen.digital und die Postfaecher umgezogen sind,
+waere ein Plattenschaden der Totalverlust. Die Sicherung gehoert
+eingerichtet, BEVOR die ersten echten Daten daraufliegen.
+
 ## GitHub-Token laeuft am 2027-02-07 ab (eingetragen 2026-11-06)
 
 Stephan hat am 2026-11-06 ein neues Token angelegt, gueltig bis **7.2.2027**.
