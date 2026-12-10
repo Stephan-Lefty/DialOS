@@ -62,6 +62,24 @@ key is passphrase-protected and does not leave the machine – **every
 further machine gets its own key and its public part is submitted
 separately**; nothing is copied around.
 
+### The server's fingerprint – verify before the first login
+
+On the first connection SSH asks whether the host is known. Typing
+"yes" blindly means trusting whatever answers on the wire at that
+moment, and it is recorded in `known_hosts` for good. Retrieved via
+`ssh-keyscan` on 2026-12-10, **not yet cross-checked**:
+
+| Algorithm | Fingerprint |
+|---|---|
+| ED25519 | `SHA256:KiFcLw4cD+Wdepw9VTHUChG5wktH2TS2IrQlPoTN90g` |
+| RSA | `SHA256:vKvfo82jWdieSlXF24BAqFts2WTUWUmcQlvaAq+uHt8` |
+
+These values are not secrets – anyone can query them from the server.
+Their worth lies solely in the comparison: **have Stefan Ennemoser
+confirm that they match what the server reports locally.** Only then the
+first login. If a different fingerprint appears when connecting, do not
+confirm it – ask.
+
 ### Why port 22 stays open
 
 web-crossing offered to restrict port 22 to a fixed IP. That is not
@@ -82,6 +100,8 @@ requested.
 
 ## Open items
 
+- [ ] **Have Stefan confirm the fingerprint** – the first login follows
+      only after that (see above). Until then the server is left alone.
 - [ ] **Second SSH key from the laptop** – create it and send the public
       part to web-crossing.
 - [ ] **Set up backups** before real data lands on the server (see

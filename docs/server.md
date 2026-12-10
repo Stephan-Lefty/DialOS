@@ -63,6 +63,24 @@ private Schlüssel ist mit einer Passphrase geschützt und verlässt den
 Rechner nicht – **für jeden weiteren Rechner wird ein eigener Schlüssel
 erzeugt und der öffentliche Teil nachgereicht**, nichts wird kopiert.
 
+### Fingerabdruck des Servers – vor dem ersten Login prüfen
+
+Beim ersten Verbinden fragt SSH, ob der Rechner bekannt ist. Wer dort
+blind „yes" tippt, vertraut dem, was gerade auf der Leitung antwortet,
+und trägt es für immer in `known_hosts` ein. Am 2026-12-10 per
+`ssh-keyscan` geholt, **noch nicht gegengeprüft**:
+
+| Verfahren | Fingerabdruck |
+|---|---|
+| ED25519 | `SHA256:KiFcLw4cD+Wdepw9VTHUChG5wktH2TS2IrQlPoTN90g` |
+| RSA | `SHA256:vKvfo82jWdieSlXF24BAqFts2WTUWUmcQlvaAq+uHt8` |
+
+Die Zahlen sind kein Geheimnis – jeder kann sie vom Server abfragen.
+Ihr Wert liegt allein im Abgleich: **Stefan Ennemoser bestätigen lassen,
+dass sie mit dem übereinstimmen, was auf dem Server steht.** Erst danach
+der erste Login. Steht beim Verbinden ein anderer Fingerabdruck, wird
+nicht bestätigt, sondern nachgefragt.
+
 ### Warum Port 22 offen bleibt
 
 web-crossing hatte angeboten, Port 22 auf eine feste IP zu beschränken.
@@ -83,6 +101,8 @@ Schlüssel (Passwort-Login ist serverseitig aus). Zusätzlich ist
 
 ## Offene Punkte
 
+- [ ] **Fingerabdruck von Stefan bestätigen lassen** – danach der erste
+      Login (siehe oben). Bis dahin wird der Server nicht angefasst.
 - [ ] **Zweiter SSH-Schlüssel vom Laptop** erzeugen und den öffentlichen
       Teil an web-crossing nachreichen.
 - [ ] **Datensicherung einrichten**, bevor echte Daten auf dem Server
