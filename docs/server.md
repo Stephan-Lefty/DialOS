@@ -45,6 +45,122 @@ nichts eingerichtet.
 > eine **Hetzner Storage Box**, die sich als Sicherungsziel mitnutzen
 > lässt (`rclone` oder `borg`, nachts per Timer).
 
+## Sicherung und Statusanzeige (Entwurf, noch nichts eingerichtet)
+
+Stand 2026-12-10: Auf dem Server ist dafür **keine einzige Zeile**
+eingerichtet. Was hier steht, ist der Plan, nicht der Zustand.
+
+### Die Anforderung steht am Anfang, nicht am Ende
+
+> **Stephan, 2026-12-10:** „Was ich gerne auf meinem Arbeitsrechner hier
+> im Büro immer sehen möchte, ist dann ab 2027 immer den Status des
+> Servers + ob unsere »Datensicherung« gelaufen und die Daten bei Hetzner
+> gesichert sind!"
+
+Das ist keine Anzeige, die man einer fertigen Sicherung nachträglich
+aufsetzt – es bestimmt deren Bauweise. Eine Sicherung, deren Ergebnis
+**nur auf dem Server selbst** vermerkt ist, kann genau in dem Fall nicht
+mehr befragt werden, für den sie gemacht wurde: Platte hin, System
+verschlüsselt, Server weg. Dann ist auch die Meldung „Sicherung
+erfolgreich" weg.
+
+**Also gilt für jede Entscheidung unten: Der Beweis muss bei Hetzner
+abfragbar sein, nicht auf dem Server.**
+
+### Drei Fragen, drei voneinander unabhängige Quellen
+
+| Frage | Wer antwortet | Was gemessen wird |
+|---|---|---|
+| Lebt der Server? | der Arbeitsrechner selbst, von außen | TCP 443/80/22 erreichbar, HTTPS-Zertifikat samt Restlaufzeit |
+| Hat der Server gearbeitet? | der Server, über einen festen Befehl | Plattenplatz, Dienste, offene Updates, letzter Sicherungslauf mit Rückgabewert |
+| **Liegen die Daten bei Hetzner?** | die Storage Box | Alter, Anzahl und Größe der Archive |
+
+Die dritte Zeile ist die eigentliche Antwort auf Stephans Frage. Nur sie
+übersteht den Ausfall des Servers – die ersten beiden sind Beiwerk. Die
+zweite Zeile darf ausdrücklich **nicht** als Beleg für die dritte
+durchgehen: Dass ein Sicherungslauf „0" zurückgegeben hat, heißt nicht,
+dass am Ziel etwas liegt.
+
+**Die Lehre dahinter ist in diesem Haus schon bezahlt worden:** MailBurg
+hat eine in sich widersprüchliche Datei erzeugt und dabei „Kette heil"
+gemeldet (siehe `project_mailburg_sicherung_widerspruch`). Ein Programm,
+das sein eigenes Ergebnis beurteilt, ist kein Zeuge.
+
+### Vier Zustände, nicht zwei
+
+- **grün** – Server erreichbar, jüngstes Archiv jünger als die Frist
+- **gelb** – Sicherung älter als die Frist (noch kein Notfall, aber
+  Handlungsbedarf)
+- **rot** – keine Sicherung vorhanden oder Server nicht erreichbar
+- **grau** – *„ich weiß es nicht"*: Der Arbeitsrechner war aus, das Netz
+  fehlte, die Abfrage scheiterte
+
+**Grau darf nie wie grün aussehen.** Der häufigste Fehler solcher
+Anzeigen ist, den letzten bekannten guten Zustand weiter anzuzeigen, wenn
+niemand mehr nachsieht – dann leuchtet seit drei Wochen grün, während
+nichts mehr läuft. Jede Zeile nennt deshalb ihren eigenen Zeitstempel
+(„Stand: heute 06:12"), und ein Stand, der zu alt ist, wird grau.
+
+### Die Rückholprobe – „gesichert" ist nicht „rückholbar"
+
+Beim Büro-Server ist die Rücksicherungsprobe bis heute der letzte
+ungeprüfte Punkt: Dass Daten weggeschrieben werden, ist belegt – dass
+sie zurückkommen, nicht. Dieselbe Lücke soll hier nicht entstehen.
+
+**Vorschlag, nach dem Vorbild der MailBurg-Wochenprobe:** Eine kleine
+Kanarienvogel-Datei mit bekanntem Inhalt (Zeitstempel + Zufallskennung)
+wird mitgesichert. Monatlich holt der Arbeitsrechner **genau diese eine
+Datei** aus der Sicherung zurück und vergleicht die Prüfsumme. Das kostet
+Sekunden, braucht kein Rücksicherungs-Großprojekt, und es beantwortet die
+Frage, die kein Statusbit beantwortet. Das Ergebnis ist eine vierte Zeile
+in der Anzeige: „Rückholprobe: 01.02.2027 bestanden".
+
+### Zugänge: der Arbeitsrechner braucht keinerlei Macht
+
+Ein Bürorechner, der den Server überwacht, darf ihn nicht steuern können
+– sonst ist die Überwachung ein zweiter Weg zum Root-Zugang.
+
+- **Zum Server:** eigener Schlüssel mit erzwungenem Befehl in
+  `authorized_keys` (`command="…status",restrict`). Er liefert einen
+  Statusbericht und kann nichts anderes tun, auch nicht mit Absicht.
+- **Zur Storage Box:** eigenes Unterkonto, auf den Sicherungsordner
+  beschränkt und möglichst nur lesend.
+
+### Was noch nicht entschieden werden kann
+
+Die Wahl des Werkzeugs (`borg`, `restic` oder `rclone`) hängt an
+Eigenschaften der Hetzner Storage Box, die **erst belegt werden müssen**
+– nicht aus der Erinnerung:
+
+- Liegt serverseitig ein `borg` auf der Box, und lässt sich ein
+  **Append-only-Modus** erzwingen? Das ist der Punkt, der entscheidet, ob
+  ein Schädling auf dem Server auch die Sicherung löschen kann.
+- Können Unterkonten wirklich auf einen Ordner beschränkt und
+  schreibgeschützt gesetzt werden?
+- Wie viel Platz ist auf der vorhandenen Box frei, und reicht er neben
+  `storage-box-sync`?
+- Snapshots: vorhanden, und kann ein Angreifer mit Box-Zugang sie löschen?
+
+Erst wenn das belegt ist, wird das Verfahren festgelegt. Ein Entwurf, der
+Append-only voraussetzt, ohne es geprüft zu haben, verspricht einen
+Schutz, den es vielleicht nicht gibt.
+
+### Die Anzeige auf dem Arbeitsrechner
+
+Der Bürorechner läuft **KDE Plasma 6 auf Wayland**. Daraus folgt:
+
+- **Symbol im Systemabschnitt der Leiste**, Klick öffnet ein kleines
+  Fenster mit den vier Zeilen und ihren Zeitstempeln. Qt/PySide6, wie
+  MailBurg – die Farbpalette ist dort schon festgelegt.
+- **Kein frei auf dem Schreibtisch platziertes Fenster.** Unter Wayland
+  darf eine Anwendung ihre eigene Position nicht bestimmen; das ist die
+  Lehre aus KALENDERBlick und keine Geschmacksfrage.
+- **Abfrage und Anzeige sind getrennt:** Ein Benutzer-Timer
+  (`systemd --user`) fragt ab und schreibt das Ergebnis samt Zeitstempel
+  in eine Datei; die Oberfläche liest nur diese Datei. Damit hängt das
+  Fenster nicht am Netz und kann nicht hängen bleiben, wenn der Server
+  schweigt.
+
 ## SSH-Zugang
 
 **Eigener Schlüssel, bewusst nicht der von HaBeFa.** Die
@@ -106,7 +222,14 @@ Schlüssel (Passwort-Login ist serverseitig aus). Zusätzlich ist
 - [ ] **Zweiter SSH-Schlüssel vom Laptop** erzeugen und den öffentlichen
       Teil an web-crossing nachreichen.
 - [ ] **Datensicherung einrichten**, bevor echte Daten auf dem Server
-      liegen (siehe oben).
+      liegen (siehe oben). Entwurf samt Statusanzeige steht im Abschnitt
+      „Sicherung und Statusanzeige"; davor sind die Eigenschaften der
+      Hetzner Storage Box zu belegen.
+- [ ] **Statusanzeige auf dem Arbeitsrechner** (Stephans Wunsch vom
+      2026-12-10, ab 2027): Server erreichbar, Sicherung gelaufen, Daten
+      bei Hetzner, Rückholprobe bestanden. Offen ist, ob das ein eigenes
+      kleines Programm wird und ob es von Anfang an auch die
+      Firmensicherung und den MailBurg-Server mit anzeigt.
 - [ ] **fail2ban** – web-crossing gefragt, ob sie es einrichten oder ob
       wir das selbst übernehmen.
 - [ ] **Zugang zum Webspace bei webgo.de** für den Umzug von dialos.org

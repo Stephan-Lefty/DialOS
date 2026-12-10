@@ -44,6 +44,113 @@ ordered** – nothing is set up for them on the server.
 > `storage-box-sync` and can double as a backup target (`rclone` or
 > `borg`, nightly via timer).
 
+## Backup and status display (draft – nothing set up yet)
+
+As of 2026-12-10 **not a single line** of this exists on the server. What
+follows is the plan, not the state.
+
+### The requirement comes first, not last
+
+> **Stephan, 2026-12-10:** "What I'd like to see on my workstation here
+> in the office, from 2027 onwards, is the status of the server plus
+> whether our backup ran and the data really is stored at Hetzner."
+
+This is not a display bolted onto a finished backup – it determines how
+the backup is built. A backup whose result is recorded **only on the
+server itself** cannot be queried in exactly the situation it exists
+for: disk gone, system encrypted, server lost. The message "backup
+successful" is gone with it.
+
+**So every decision below follows one rule: the proof must be queryable
+at Hetzner, not on the server.**
+
+### Three questions, three mutually independent sources
+
+| Question | Who answers | What is measured |
+|---|---|---|
+| Is the server alive? | the workstation itself, from outside | TCP 443/80/22 reachable, HTTPS certificate and its remaining validity |
+| Did the server do its work? | the server, via a forced command | disk space, services, pending updates, last backup run and its exit code |
+| **Is the data at Hetzner?** | the Storage Box | age, number and size of the archives |
+
+The third row is the actual answer to Stephan's question. Only it
+survives the loss of the server; the first two are supporting detail. The
+second row explicitly must **not** be accepted as proof of the third: a
+backup run returning "0" does not mean anything arrived at the target.
+
+**That lesson has already been paid for here:** MailBurg produced a
+self-contradictory file while reporting "chain intact". A program that
+judges its own result is not a witness.
+
+### Four states, not two
+
+- **green** – server reachable, newest archive younger than the deadline
+- **yellow** – backup older than the deadline (not yet an emergency)
+- **red** – no backup present, or server unreachable
+- **grey** – *"I don't know"*: the workstation was off, the network was
+  missing, the query failed
+
+**Grey must never look like green.** The most common failure of such
+displays is to keep showing the last known good state once nobody is
+looking – so it glows green for three weeks while nothing runs any more.
+Every line therefore carries its own timestamp ("as of today 06:12"), and
+a state that is too old turns grey.
+
+### The restore probe – "backed up" is not "restorable"
+
+On the office server the restore probe is still the one unverified point:
+that data is written away is proven, that it comes back is not. The same
+gap should not open here.
+
+**Proposal, modelled on the MailBurg weekly probe:** a small canary file
+with known content (timestamp + random marker) is included in the backup.
+Once a month the workstation restores **exactly that one file** and
+compares the checksum. It takes seconds, needs no full restore exercise,
+and it answers the question no status bit can. The result becomes a
+fourth line in the display: "restore probe: 2027-02-01 passed".
+
+### Access: the workstation needs no power at all
+
+An office machine that monitors the server must not be able to control
+it – otherwise the monitoring is a second path to root.
+
+- **To the server:** a dedicated key with a forced command in
+  `authorized_keys` (`command="…status",restrict`). It returns a status
+  report and can do nothing else, not even deliberately.
+- **To the Storage Box:** a dedicated sub-account, restricted to the
+  backup folder and read-only where possible.
+
+### What cannot be decided yet
+
+The choice of tool (`borg`, `restic` or `rclone`) depends on properties
+of the Hetzner Storage Box that **must be verified first** – not recalled
+from memory:
+
+- Is there a server-side `borg` on the box, and can an **append-only
+  mode** be enforced? That is the point which decides whether malware on
+  the server can also delete the backup.
+- Can sub-accounts really be restricted to one folder and set read-only?
+- How much space is free on the existing box, next to `storage-box-sync`?
+- Snapshots: available, and can an attacker with box access delete them?
+
+Only once that is documented is the method fixed. A draft that assumes
+append-only without having checked promises protection that may not
+exist.
+
+### The display on the workstation
+
+The office machine runs **KDE Plasma 6 on Wayland**. Consequences:
+
+- **An icon in the panel's system tray**, click opens a small window with
+  the four lines and their timestamps. Qt/PySide6, as in MailBurg – the
+  colour palette is settled there.
+- **No window placed freely on the desktop.** Under Wayland an
+  application may not determine its own position; that is the lesson from
+  KALENDERBlick, not a matter of taste.
+- **Query and display are separate:** a user timer (`systemd --user`)
+  performs the query and writes the result plus timestamp to a file; the
+  interface only reads that file. The window therefore does not depend on
+  the network and cannot hang when the server goes quiet.
+
 ## SSH access
 
 **A dedicated key, deliberately not the HaBeFa one.** The HaBeFa keys
@@ -105,7 +212,14 @@ requested.
 - [ ] **Second SSH key from the laptop** – create it and send the public
       part to web-crossing.
 - [ ] **Set up backups** before real data lands on the server (see
-      above).
+      above). The draft, including the status display, is in the section
+      "Backup and status display"; the properties of the Hetzner Storage
+      Box must be verified first.
+- [ ] **Status display on the workstation** (Stephan's request of
+      2026-12-10, from 2027): server reachable, backup ran, data at
+      Hetzner, restore probe passed. Open: whether this becomes a small
+      program of its own, and whether it covers the company backup and
+      the MailBurg server from the start.
 - [ ] **fail2ban** – asked web-crossing whether they set it up or
       whether we do.
 - [ ] **Provide webgo.de webspace access** for migrating dialos.org and
